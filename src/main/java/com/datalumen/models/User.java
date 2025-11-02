@@ -22,14 +22,21 @@ public class User {
 	  private Long id;
 
 	  @NotBlank
-	  @Size(max = 20)
+	  @Size(max = 50)
 	  private String username;
 
 	  @NotBlank
 	  @Size(max = 50)
 	  @Email
 	  private String email;
+	  
+	  @NotBlank
+	  private String companyid;
 
+	  
+	  @NotBlank
+	  private String country;
+	  
 	  @NotBlank
 	  @Size(max = 120)
 	  private String password;
@@ -41,13 +48,39 @@ public class User {
 	  public User() {
 	  }
 
-	  public User(String username, String email, String password) {
-	    this.username = username;
-	    this.email = email;
-	    this.password = password;
-	  }
+ 
+	  public User(@NotBlank @Size(max = 50) String username, @NotBlank @Size(max = 50) @Email String email,
+			@NotBlank String companyid, @NotBlank String country, @NotBlank @Size(max = 120) String password) {
+		super();
+ 		this.username = username;
+		this.email = email;
+		this.companyid = companyid;
+		this.country = country;
+		this.password = password;
+ 	}
 
-	  public Long getId() {
+
+	public String getCompanyid() {
+		return companyid;
+	}
+
+
+	public void setCompanyid(String companyid) {
+		this.companyid = companyid;
+	}
+
+
+	public String getCountry() {
+		return country;
+	}
+
+
+	public void setCountry(String country) {
+		this.country = country;
+	}
+
+
+	public Long getId() {
 	    return id;
 	  }
 

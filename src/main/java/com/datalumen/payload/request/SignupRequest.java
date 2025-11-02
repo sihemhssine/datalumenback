@@ -17,9 +17,17 @@ public class SignupRequest {
   private Set<String> role;
 
   @NotBlank
-  @Size(min = 6, max = 40)
+  @Size(min = 3, max = 40)
   private String password;
 
+  
+  @NotBlank
+  private String companyid;
+
+  
+  @NotBlank
+  private String country;
+  
   public String getUsername() {
     return username;
   }
@@ -51,4 +59,22 @@ public class SignupRequest {
   public void setRole(Set<String> role) {
     this.role = role;
   }
+
+public String getCompanyid() {
+	return companyid;
+}
+
+public void setCompanyid(String companyid) {
+	this.companyid = companyid;
+}
+
+public String getCountry() {
+	return country;
+}
+
+public void setCountry(String country) {
+	this.country = country;
+}
+  
+  
 }

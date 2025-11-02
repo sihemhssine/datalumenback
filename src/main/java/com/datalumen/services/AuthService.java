@@ -52,8 +52,9 @@ public class AuthService {
 	  EmailService emailService;
 	  
 	 public JwtResponse authenticate(LoginRequest loginRequest) {
+		 String username = userRepository.findByEmail(loginRequest.getEmail()).get().getUsername();
 	        Authentication authentication = authenticationManager.authenticate(
-	            new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword())
+	            new UsernamePasswordAuthenticationToken(username, loginRequest.getPassword())
 	        );
 
 	        SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -85,8 +86,8 @@ public class AuthService {
 		    }
 
 		    // Create new user's account
-		    User user = new User(signUpRequest.getUsername(), signUpRequest.getEmail(),
-		        encoder.encode(signUpRequest.getPassword()));
+		    User user = new User( signUpRequest.getUsername(), signUpRequest.getEmail(),
+		    		signUpRequest.getCompanyid(),  signUpRequest.getCountry(),   encoder.encode(signUpRequest.getPassword()));
 
 		    Set<String> strRoles = signUpRequest.getRole();
 		    Set<Role> roles = new HashSet<>();
